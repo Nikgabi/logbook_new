@@ -1,0 +1,2461 @@
+<html lang="el">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Medical Logbook</title>
+
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<link href="./css/style.css" rel="stylesheet" >
+<link rel="manifest" href="./manifest.json">
+
+</head>
+<body>
+<section>
+<div class="container py-4">
+
+<div class="card shadow-sm p-4 mb-4">
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+<div>
+<h1 class="mb-1">Medical LogBook</h1>
+<p class="text-muted mb-0">
+Ηλεκτρονικό Portfolio Ειδικευόμενου & Ειδικευμένου Ιατρού
+</p><br>
+<script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'K3K01ICED');kofiwidget2.draw();</script> 
+</div>
+
+<div>
+<button class="btn btn-outline-primary" id="loginBtn">
+
+Login with Google
+
+</button>
+
+<button class="btn btn-outline-danger" id="logoutBtn">
+
+Logout
+
+</button>
+
+<a href="./docs/odigos.pdf" target="_blank" class="btn btn-outline-secondary">
+   📖 Οδηγίες
+</a>
+<br><br>
+<div id="userBox"></div>
+
+
+</div>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+<div class="container py-4">
+
+<ul class="nav nav-tabs" id="mainTabs">
+
+  <li class="nav-item">
+    <button class="nav-link active"
+            data-bs-toggle="tab"
+            data-bs-target="#profile">
+      Profile
+    </button>
+  </li>
+
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#credentials">
+      Πτυχία
+    </button>
+  </li>
+
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#jobs">
+      Προϋπηρεσίες
+    </button>
+  </li>
+
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#publications">
+      Δημοσιεύσεις
+    </button>
+  </li>
+  
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#conferences">
+      Συνέδρια / Ανακοινώσεις
+    </button>
+  </li>
+  
+  
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#medical_proc">
+      Ιατρικές πράξεις
+    </button>
+  </li>
+  
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#proced">
+      Χειρουργεία
+    </button>
+  </li>
+  
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#research">
+      Έρευνα
+    </button>
+  </li>
+  
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#awards">
+      Βραβεία
+    </button>
+  </li>
+  
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#educat">
+      Εκπαιδευτικό έργο
+    </button>
+  </li>
+  
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#Prostgrad_training">
+      Μετεκπαιδεύσεις
+    </button>
+  </li>
+  
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#seminars">
+      Σεμινάρια
+    </button>
+  </li>
+  
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#books">
+      Βιβλία
+    </button>
+  </li>
+  
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#journals">
+      Περιοδικά
+    </button>
+  </li>
+  
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#associations">
+      Εταιρείες & Σύλλογοι
+    </button>
+  </li>
+  
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#langue_hob">
+      Ξένες γλώσσες
+    </button>
+  </li>
+  
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#hobbies">
+      Χόμπι
+    </button>
+  </li>
+  
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#administration">
+      Διοίκηση
+    </button>
+  </li>
+  
+  <li class="nav-item">
+    <button class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#cv">
+      Βιογραφικό
+    </button>
+  </li>
+
+</ul>
+
+
+<!-- Spinner — φαίνεται μέχρι να φορτώσει το Firebase -->
+<div id="loadingSpinner" class="text-center py-5">
+   <div class="spinner-border text-primary" role="status"></div>
+   <p class="text-muted mt-3">Φόρτωση...</p>
+</div>
+
+<div class="tab-content" id="mainTabContent" style="visibility:hidden;">
+<div class="tab-pane fade show active" id="profile">
+<div class="row justify-content-center">
+
+<div class="col-lg-6">
+<div class="card shadow-sm p-4" id="profileForm">
+
+<h3 class="section-title mb-4">Προφίλ</h3>
+
+<!-- Φωτογραφία -->
+<div class="mb-3 text-center">
+<div id="profilePhotoPreview" class="mx-auto mb-2" style="
+   width:120px; height:120px; border-radius:50%;
+   background:#e9ecef; display:flex; align-items:center;
+   justify-content:center; overflow:hidden; border:2px solid #dee2e6;">
+   <span class="text-muted" id="profilePhotoPlaceholder" style="font-size:40px;">👤</span>
+   <img id="profilePhotoImg" src="" style="display:none; width:100%; height:100%; object-fit:cover;">
+</div>
+<label class="btn btn-outline-secondary btn-sm">
+   Φωτογραφία
+   <input id="profilePhoto" type="file" accept="image/*" style="display:none;"
+      onchange="previewProfilePhoto(this)">
+</label>
+</div>
+
+<hr>
+
+<!-- Προσωπικά -->
+<h5 class="mb-3">Προσωπικά Στοιχεία</h5>
+
+<div class="row mb-3">
+<div class="col">
+<label class="form-label">Όνομα</label>
+<input id="profileFirstName" type="text" class="form-control" placeholder="π.χ. Γιώργος">
+</div>
+<div class="col">
+<label class="form-label">Επώνυμο</label>
+<input id="profileLastName" type="text" class="form-control" placeholder="π.χ. Παπαδόπουλος">
+</div>
+</div>
+
+<div class="row mb-3">
+<div class="col">
+<label class="form-label">First Name (EN)</label>
+<input id="profileFirstNameEn" type="text" class="form-control" placeholder="π.χ. George">
+</div>
+<div class="col">
+<label class="form-label">Last Name (EN)</label>
+<input id="profileLastNameEn" type="text" class="form-control" placeholder="π.χ. Papadopoulos">
+</div>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Τίτλος / Ειδικότητα</label>
+<input id="profileTitle" type="text" class="form-control" placeholder="π.χ. Χειρουργός, Επιμελητής Α'">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Title / Specialty (EN)</label>
+<input id="profileTitleEn" type="text" class="form-control" placeholder="π.χ. Surgeon, Senior Consultant">
+</div>
+
+<hr>
+
+<!-- Επικοινωνία -->
+<h5 class="mb-3">Στοιχεία Επικοινωνίας</h5>
+
+<div class="mb-3">
+<label class="form-label">Email</label>
+<input id="profileEmail" type="email" class="form-control" placeholder="π.χ. doctor@email.com">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Τηλέφωνο</label>
+<input id="profilePhone" type="tel" class="form-control" placeholder="π.χ. +30 210 1234567">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Διεύθυνση</label>
+<input id="profileAddress" type="text" class="form-control" placeholder="π.χ. Αθήνα, Ελλάδα">
+</div>
+
+<div class="mb-3">
+<label class="form-label">LinkedIn <span class="text-muted">(προαιρετικό)</span></label>
+<input id="profileLinkedin" type="url" class="form-control" placeholder="https://linkedin.com/in/...">
+</div>
+
+<div class="mb-3">
+<label class="form-label">ORCID <span class="text-muted">(προαιρετικό)</span></label>
+<input id="profileOrcid" type="text" class="form-control" placeholder="π.χ. 0000-0000-0000-0000">
+</div>
+
+<hr>
+
+<!-- Σύντομο Βιογραφικό -->
+<div class="mb-3">
+<label class="form-label">Σύντομο Βιογραφικό <span class="text-muted">(GR)</span></label>
+<textarea id="profileBioGr" class="form-control" rows="4"
+   placeholder="Σύντομη περιγραφή για την κορυφή του βιογραφικού..."></textarea>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Short Bio <span class="text-muted">(EN)</span></label>
+<textarea id="profileBioEn" class="form-control" rows="4"
+   placeholder="Short biographical statement for the top of your CV..."></textarea>
+</div>
+
+<div class="d-grid">
+<button id="saveProfileBtn" class="btn btn-primary btn-lg">Αποθήκευση Προφίλ</button>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+<div
+    class="tab-pane fade"
+    id="credentials">
+
+     <!-- ===================================================== -->
+<!-- FORM -->
+<!-- ===================================================== -->
+<div class="row">
+<div class="col-lg-5 mb-4">
+
+<div class="card shadow-sm p-4" id="formCard" style="display:none;">
+
+<h3 class="section-title mb-4">
+Νέα Καταχώρηση
+</h3>
+
+<div class="mb-3">
+<label class="form-label">
+Είδος Πιστοποίησης
+</label>
+
+<select
+id="credentialType"
+class="form-select">
+<option value="" disabled selected>Επιλέξτε κατηγορία</option>
+<option>Πτυχίο</option>
+<option>Μεταπτυχιακό</option>
+<option>Διδακτορικό</option>
+<option>Ειδικότητα</option>
+<option>Εξειδίκευση</option>
+<option>Πιστοποίηση</option>
+<option>Αγροτικό</option>
+<option>Άδεια Άσκησης</option>
+<option>Άλλο</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+<label class="form-label">
+Τίτλος
+</label>
+
+<input
+id="title"
+type="text"
+class="form-control"
+placeholder="π.χ. APLS Provider">
+</div>
+
+<div class="mb-3">
+<label class="form-label">
+Φορέας
+</label>
+
+<input
+id="issuer"
+type="text"
+class="form-control"
+placeholder="π.χ. ERC / ΕΚΠΑ">
+</div>
+
+<div class="mb-3">
+<label class="form-label">
+Ημερομηνία
+</label>
+
+<input
+id="issueDate"
+type="date"
+class="form-control">
+</div>
+
+<div class="mb-3">
+<label class="form-label">
+Ημερομηνία Λήξης (προαιρετικό)
+</label>
+
+<input
+id="expirationDate"
+type="date"
+class="form-control">
+</div>
+
+<div class="mb-3">
+<label class="form-label">
+Αρχείο PDF / JPEG
+</label>
+
+<input
+id="attachment"
+type="file"
+class="form-control"
+accept=".pdf,.jpg,.jpeg,.png">
+</div>
+
+<div class="mb-3">
+<label class="form-label">
+Περισσότερες Πληροφορίες
+</label>
+
+<textarea
+id="notes"
+class="form-control"
+rows="4"
+placeholder="Σχόλια, διάρκεια ισχύος, περιγραφή..."></textarea>
+</div>
+
+<div class="d-grid gap-2">
+
+<button
+id="saveCredentials"
+class="btn btn-primary btn-lg">
+Αποθήκευση
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+  
+  <!-- ===================================================== -->
+<!-- LIST -->
+<!-- ===================================================== -->
+
+<div class="col-lg-7">
+
+<div class="card shadow-sm p-4" >
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+
+<h3 class="section-title mb-0">
+Καταχωρήσεις
+</h3>
+
+<input
+id="searchInput"
+class="form-control w-auto"
+placeholder="Αναζήτηση..."
+onkeyup="loadCredentials()">
+
+</div>
+
+<div id="credentialsList"></div>
+
+</div>
+</div>
+</div>
+</div>
+ <div
+    class="tab-pane fade"
+    id="jobs">
+	<div class="row">
+
+		<div class="col-lg-5">
+
+		<div class="card shadow-sm p-4" id="jobForm" style="display:none;">
+
+		<h3>Νέα Προϋπηρεσία</h3>
+
+		<div class="mb-3">
+
+		<label class="form-label">
+
+		Από
+
+		</label>
+
+		<input
+		id="jobStartDate"
+		type="date"
+		class="form-control">
+
+		</div>
+		<div class="mb-3">
+
+		<label class="form-label">
+
+		Έως
+
+		</label>
+
+		<input
+		id="jobEndDate"
+		type="date"
+		class="form-control">
+
+		</div>
+		<div class="form-check mb-3">
+
+		<input
+		class="form-check-input"
+		type="checkbox"
+		id="currentJob">
+
+		<label
+		class="form-check-label">
+
+		Εργάζομαι ακόμα εδώ
+
+		</label>
+
+		</div>
+		<div class="mb-3">
+		<select
+		id="organizationType"
+		class="form-select">
+		<option value="" disabled selected>Επιλέξτε κατηγορία</option>
+		<option>Νοσοκομείο</option>
+
+		<option>Πανεπιστημιακό Νοσοκομείο</option>
+
+		<option>Αγροτικό Ιατρείο</option>
+
+		<option>Κέντρο Υγείας</option>
+
+		<option>Ιδιωτικό Νοσοκομείο</option>
+
+		<option>Ιδιωτικό Ιατρείο</option>
+
+		<option>Ιδιωτικό Εργαστήριο</option>
+
+		<option>Ιατρικό Διαγνωστικό Κέντρο</option>
+
+		<option>Νοσοκομείο Εξωτερικού</option>
+
+		<option>Άλλο</option>
+		</select>
+		</div>
+		<div class="mb-3">
+
+		<label class="form-label">
+
+		Περιγραφή φορέα
+
+		</label>
+		<input
+		id="organizationName"
+		type="text"
+		class="form-control"
+		placeholder="π.χ. ΓΝΑ Γεννηματάς">
+		</div>
+		<div class="mb-3">
+
+		<label class="form-label">
+
+		Τμήμα
+
+		</label>
+		<input
+		id="department"
+		type="text"
+		class="form-control"
+		placeholder="π.χ. Καρδιολογική Κλινική">
+		</div>
+		<div class="mb-3">
+		<label class="form-label">
+
+		Βαθμός
+
+		</label>
+		<select
+		id="jobGrade"
+		class="form-select">
+		<option value="" disabled selected>Επιλέξτε κατηγορία</option>
+		
+		<option>Αγροτικός</option>
+
+		<option>Ειδικευόμενος</option>
+
+		<option>Εξειδικευόμενος</option>
+
+		<option>Σε Παράταση Ειδικότητας</option>
+
+		<option>Ειδικευμένος σε Παράταση</option>
+
+		<option>Πανεπιστημιακός Υπότροφος</option>
+
+		<option>Επιμελητής Β</option>
+
+		<option>Επιμελητής Α</option>
+
+		<option>Διευθυντής</option>
+
+		<option>Επίκουρος Καθηγητής</option>
+
+		<option>Αναπληρωτής Καθηγητής</option>
+
+		<option>Καθηγητής</option>
+
+		<option>Με Μπλοκάκι</option>
+
+		<option>Άλλο</option>
+		</select>
+		</div>
+		<div class="mb-3">
+		<label class="form-label">
+
+		Βεβαίωση
+
+		</label>
+		<input
+		id="jobAttachment"
+		type="file"
+		class="form-control"
+		accept=".pdf,.jpg,.jpeg,.png">
+		<button
+		id="saveJobBtn"
+		class="btn btn-success">
+
+		Αποθήκευση
+
+		</button>
+		</div>
+		</div>
+		</div>
+		<div class="col-lg-7">
+		<div class="card shadow-sm p-4">
+
+			<h3>
+
+			Προϋπηρεσίες
+
+			</h3>
+
+			<div id="jobsList"></div>
+
+		</div>
+  </div>
+  </div>
+  </div>
+  <div
+    class="tab-pane fade"
+    id="publications">
+
+     <!-- ===================================================== -->
+<!-- FORM -->
+<!-- ===================================================== -->
+<div class="row">
+<div class="col-lg-5 mb-4">
+
+<div class="card shadow-sm p-4" id="formPublications" style="display:none;">
+
+<h3 class="section-title mb-4">
+Νέα Δημοσίευση
+</h3>
+
+<div class="mb-3">
+<label class="form-label">
+Είδος Δημοσίευσης
+</label>
+
+<select
+id="publicationType"
+class="form-select">
+<option value="" disabled selected>Επιλέξτε κατηγορία</option>
+<option>Σε Περιοδικό Διεθνές</option>
+<option>Σε Ελληνικό Περιοδικό</option>
+<option>Σε online περιοδικό</option>
+<option>Άλλο</option>
+<!--<option>Εξειδίκευση</option>
+<option>Πιστοποίηση</option>
+<option>Αγροτικό</option>
+<option>Άδεια Άσκησης</option>
+<option>Άλλο</option>-->
+
+</select>
+
+</div>
+
+<div class="mb-3">
+<label class="form-label">
+Τίτλος Περιοδικού
+</label>
+
+<input
+id="titlePub"
+type="text"
+class="form-control"
+placeholder="π.χ. BMJ">
+</div>
+
+<div class="mb-3">
+<label class="form-label">
+Τίτλος άρθρου
+</label>
+
+<input
+id="paper"
+type="text"
+class="form-control"
+placeholder="Ο ρόλος της ....">
+</div>
+
+<div class="mb-3">
+<label class="form-label">
+Συγγραφείς
+</label>
+
+<input
+id="authors"
+type="text"
+class="form-control"
+placeholder="A. Papas ....">
+</div>
+
+<div class="mb-3">
+<label class="form-label">
+Ημερομηνία αποστολής
+</label>
+
+<input
+id="firstDate"
+type="date"
+class="form-control">
+</div>
+
+<div class="mb-3">
+<label class="form-label">
+Ημερομηνία δημοσίευσης
+</label>
+
+<input
+id="public_Date"
+type="date"
+class="form-control">
+</div>
+
+<div class="mb-3">
+<label class="form-label">
+Αρχείο PDF / JPEG
+</label>
+
+<input
+id="Public_attachment"
+type="file"
+class="form-control"
+accept=".pdf,.jpg,.jpeg,.png">
+</div>
+
+<div class="mb-3">
+<label class="form-label">
+Περισσότερες Πληροφορίες
+</label>
+
+<textarea
+id="notes_publ"
+class="form-control"
+rows="4"
+placeholder="Σχόλια, περιγραφή του άρθρου...."></textarea>
+</div>
+
+<div class="d-grid gap-2">
+
+<button
+id="savePublications"
+class="btn btn-primary btn-lg">
+Αποθήκευση άρθρου
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+  
+  <!-- ===================================================== -->
+<!-- LIST -->
+<!-- ===================================================== -->
+
+<div class="col-lg-7">
+
+<div class="card shadow-sm p-4" >
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+
+	<h3 class="section-title mb-0">
+	Δημοσιεύσεις
+	</h3>
+
+	<input
+	id="searchInputPub"
+	class="form-control w-auto"
+	placeholder="Αναζήτηση..."
+	onkeyup="loadPublications()">
+
+	</div>
+
+	<div id="publicationsList"></div>
+
+</div>
+</div>
+</div>
+</div>
+<div class="tab-pane fade" id="conferences">
+
+<div class="row">
+
+<!-- ===================================================== -->
+<!-- FORM -->
+<!-- ===================================================== -->
+
+<div class="col-lg-5 mb-4">
+
+<div class="card shadow-sm p-4" id="conferenceForm" style="display:none;">
+
+<h3 class="section-title mb-4">Νέο Συνέδριο</h3>
+
+<!-- Τίτλος -->
+<div class="mb-3">
+<label class="form-label">Τίτλος Συνεδρίου</label>
+<input id="confTitle" type="text" class="form-control" placeholder="π.χ. 14ο Πανελλήνιο Καρδιολογικό Συνέδριο">
+</div>
+
+<!-- Επιστημονική Εταιρεία -->
+<div class="mb-3">
+<label class="form-label">Επιστημονική Εταιρεία</label>
+<input id="confSociety" type="text" class="form-control" placeholder="π.χ. Ελληνική Καρδιολογική Εταιρεία">
+</div>
+
+<!-- Τόπος / Χώρα -->
+<div class="row mb-3">
+<div class="col">
+<label class="form-label">Τόπος</label>
+<input id="confCity" type="text" class="form-control" placeholder="π.χ. Αθήνα">
+</div>
+<div class="col">
+<label class="form-label">Χώρα</label>
+<select id="confCountry" class="form-select">
+<option value="" disabled selected>Επιλέξτε</option>
+<option>Ελλάδα</option>
+<option>Κύπρος</option>
+<option>Αυστρία</option>
+<option>Βέλγιο</option>
+<option>Γαλλία</option>
+<option>Γερμανία</option>
+<option>Ισπανία</option>
+<option>Ιταλία</option>
+<option>Ολλανδία</option>
+<option>Πορτογαλία</option>
+<option>Σουηδία</option>
+<option>Ηνωμένο Βασίλειο</option>
+<option>ΗΠΑ</option>
+<option>Άλλη</option>
+</select>
+</div>
+</div>
+
+<!-- Ημερομηνίες -->
+<div class="row mb-3">
+<div class="col">
+<label class="form-label">Από</label>
+<input id="confDateFrom" type="date" class="form-control">
+</div>
+<div class="col">
+<label class="form-label">Έως</label>
+<input id="confDateTo" type="date" class="form-control">
+</div>
+</div>
+
+<!-- Πιστοποιητικό -->
+<div class="mb-3">
+<label class="form-label">Επισύναψη πιστοποιητικού</label>
+<input id="confAttachment" type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+</div>
+
+<hr>
+<h5 class="mb-3">Τύπος Συμμετοχής</h5>
+
+<!-- Παρακολούθηση -->
+<div class="mb-2">
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="chkWatch">
+<label class="form-check-label" for="chkWatch">Παρακολούθηση</label>
+</div>
+</div>
+
+<!-- Οργανωτική Επιτροπή -->
+<div class="mb-2">
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="chkOrg" onchange="toggleConfSection('secOrg', this)">
+<label class="form-check-label" for="chkOrg">Συμμετοχή στην Οργανωτική Επιτροπή</label>
+</div>
+<div id="secOrg" class="conf-section mt-2 ps-3" style="display:none;">
+<select id="orgRole" class="form-select form-select-sm">
+<option value="" disabled selected>Ρόλος</option>
+<option>Πρόεδρος Οργανωτικής Επιτροπής</option>
+<option>Αντιπρόεδρος</option>
+<option>Γενικός Γραμματέας</option>
+<option>Ταμίας</option>
+<option>Μέλος</option>
+<option>Άλλο</option>
+</select>
+</div>
+</div>
+
+<!-- Επιστημονική Επιτροπή -->
+<div class="mb-2">
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="chkSci" onchange="toggleConfSection('secSci', this)">
+<label class="form-check-label" for="chkSci">Συμμετοχή στην Επιστημονική Επιτροπή</label>
+</div>
+<div id="secSci" class="conf-section mt-2 ps-3" style="display:none;">
+<select id="sciRole" class="form-select form-select-sm">
+<option value="" disabled selected>Ρόλος</option>
+<option>Πρόεδρος</option>
+<option>Αντιπρόεδρος</option>
+<option>Συντονιστής</option>
+<option>Μέλος</option>
+<option>Άλλο</option>
+</select>
+</div>
+</div>
+
+<!-- Προεδρείο (πολλαπλά) -->
+<div class="mb-2">
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="chkChair" onchange="toggleConfSection('secChair', this)">
+<label class="form-check-label" for="chkChair">Προεδρείο</label>
+</div>
+<div id="secChair" class="conf-section mt-2 ps-3" style="display:none;">
+<div id="entriesChair">
+<div class="conf-entry input-group input-group-sm mb-2">
+<span class="input-group-text">Session</span>
+<input type="text" class="form-control" placeholder="Τίτλος session">
+<button type="button" class="btn btn-outline-danger btn-sm" onclick="removeConfEntry(this)">✕</button>
+</div>
+</div>
+<button type="button" class="btn btn-outline-primary btn-sm w-100 mt-1" onclick="addConfEntry('entriesChair','chair')">+ Προσθήκη Session</button>
+</div>
+</div>
+
+<!-- Στρογγυλή Τράπεζα (πολλαπλά) -->
+<div class="mb-2">
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="chkRound" onchange="toggleConfSection('secRound', this)">
+<label class="form-check-label" for="chkRound">Στρογγυλή Τράπεζα</label>
+</div>
+<div id="secRound" class="conf-section mt-2 ps-3" style="display:none;">
+<div id="entriesRound">
+<div class="conf-entry mb-2">
+<input type="text" class="form-control form-control-sm mb-1" placeholder="Τίτλος στρογγυλής τράπεζας" data-field="title">
+<div class="input-group input-group-sm">
+<input type="text" class="form-control" placeholder="Συμμετέχοντες" data-field="participants">
+<button type="button" class="btn btn-outline-danger" onclick="removeConfEntry(this)">✕</button>
+</div>
+</div>
+</div>
+<button type="button" class="btn btn-outline-primary btn-sm w-100 mt-1" onclick="addConfEntry('entriesRound','round')">+ Προσθήκη Στρογγυλής Τράπεζας</button>
+</div>
+</div>
+
+<!-- Εναρκτήρια Ομιλία (πολλαπλά) -->
+<div class="mb-2">
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="chkOpening" onchange="toggleConfSection('secOpening', this)">
+<label class="form-check-label" for="chkOpening">Εναρκτήρια Ομιλία</label>
+</div>
+<div id="secOpening" class="conf-section mt-2 ps-3" style="display:none;">
+<div id="entriesOpening">
+<div class="conf-entry input-group input-group-sm mb-2">
+<input type="text" class="form-control" placeholder="Τίτλος ομιλίας">
+<button type="button" class="btn btn-outline-danger" onclick="removeConfEntry(this)">✕</button>
+</div>
+</div>
+<button type="button" class="btn btn-outline-primary btn-sm w-100 mt-1" onclick="addConfEntry('entriesOpening','opening')">+ Προσθήκη Ομιλίας</button>
+</div>
+</div>
+
+<!-- Διάλεξη (πολλαπλά) -->
+<div class="mb-2">
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="chkLecture" onchange="toggleConfSection('secLecture', this)">
+<label class="form-check-label" for="chkLecture">Διάλεξη</label>
+</div>
+<div id="secLecture" class="conf-section mt-2 ps-3" style="display:none;">
+<div id="entriesLecture">
+<div class="conf-entry input-group input-group-sm mb-2">
+<input type="text" class="form-control" placeholder="Τίτλος διάλεξης">
+<button type="button" class="btn btn-outline-danger" onclick="removeConfEntry(this)">✕</button>
+</div>
+</div>
+<button type="button" class="btn btn-outline-primary btn-sm w-100 mt-1" onclick="addConfEntry('entriesLecture','lecture')">+ Προσθήκη Διάλεξης</button>
+</div>
+</div>
+
+<!-- Ελεύθερη Ανακοίνωση (πολλαπλά) -->
+<div class="mb-2">
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="chkAnnounce" onchange="toggleConfSection('secAnnounce', this)">
+<label class="form-check-label" for="chkAnnounce">Ελεύθερη Ανακοίνωση</label>
+</div>
+<div id="secAnnounce" class="conf-section mt-2 ps-3" style="display:none;">
+<div id="entriesAnnounce">
+<div class="conf-entry mb-2">
+<input type="text" class="form-control form-control-sm mb-1" placeholder="Τίτλος ανακοίνωσης" data-field="title">
+<div class="input-group input-group-sm">
+<input type="text" class="form-control" placeholder="Ονόματα συγγραφέων" data-field="authors">
+<button type="button" class="btn btn-outline-danger" onclick="removeConfEntry(this)">✕</button>
+</div>
+</div>
+</div>
+<button type="button" class="btn btn-outline-primary btn-sm w-100 mt-1" onclick="addConfEntry('entriesAnnounce','announce')">+ Προσθήκη Ανακοίνωσης</button>
+</div>
+</div>
+
+<!-- Poster (πολλαπλά) -->
+<div class="mb-2">
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="chkPoster" onchange="toggleConfSection('secPoster', this)">
+<label class="form-check-label" for="chkPoster">Poster</label>
+</div>
+<div id="secPoster" class="conf-section mt-2 ps-3" style="display:none;">
+<div id="entriesPoster">
+<div class="conf-entry mb-2">
+<input type="text" class="form-control form-control-sm mb-1" placeholder="Τίτλος poster" data-field="title">
+<div class="input-group input-group-sm">
+<input type="text" class="form-control" placeholder="Ονόματα συγγραφέων" data-field="authors">
+<button type="button" class="btn btn-outline-danger" onclick="removeConfEntry(this)">✕</button>
+</div>
+</div>
+</div>
+<button type="button" class="btn btn-outline-primary btn-sm w-100 mt-1" onclick="addConfEntry('entriesPoster','poster')">+ Προσθήκη Poster</button>
+</div>
+</div>
+
+<!-- Workshop -->
+<div class="mb-2">
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="chkWorkshop" onchange="toggleConfSection('secWorkshop', this)">
+<label class="form-check-label" for="chkWorkshop">Workshop</label>
+</div>
+<div id="secWorkshop" class="conf-section mt-2 ps-3" style="display:none;">
+<input id="workshopTitle" type="text" class="form-control form-control-sm" placeholder="Τίτλος workshop">
+</div>
+</div>
+
+<!-- Εκπαιδευτής -->
+<div class="mb-3">
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="chkTrainer" onchange="toggleConfSection('secTrainer', this)">
+<label class="form-check-label" for="chkTrainer">Εκπαιδευτής</label>
+</div>
+<div id="secTrainer" class="conf-section mt-2 ps-3" style="display:none;">
+<input id="trainerTopic" type="text" class="form-control form-control-sm" placeholder="Θέμα εκπαίδευσης">
+</div>
+</div>
+
+<!-- Παρατηρήσεις -->
+<div class="mb-3">
+<label class="form-label">Παρατηρήσεις</label>
+<textarea id="confRemarks" class="form-control" rows="3" placeholder="Προαιρετικές παρατηρήσεις..."></textarea>
+</div>
+
+<div class="d-grid">
+<button id="saveConferenceBtn" class="btn btn-primary btn-lg">Αποθήκευση</button>
+</div>
+
+</div>
+</div>
+
+<!-- ===================================================== -->
+<!-- LIST -->
+<!-- ===================================================== -->
+
+<div class="col-lg-7">
+<div class="card shadow-sm p-4">
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+<h3 class="section-title mb-0">Συνέδρια</h3>
+<input id="confSearchInput" class="form-control w-auto" placeholder="Αναζήτηση...">
+</div>
+
+<div id="conferencesList"></div>
+
+</div>
+</div>
+
+</div>
+</div>
+<!-- ===================================================== -->
+<!-- ΧΕΙΡΟΥΡΓΕΙΑ -->
+<!-- ===================================================== -->
+<div class="tab-pane fade" id="proced">
+<div class="row">
+
+<div class="col-lg-5 mb-4">
+<div class="card shadow-sm p-4" id="procedureForm">
+
+<h3 class="section-title mb-4">Καταχώρηση Χειρουργείου</h3>
+
+<div class="mb-3">
+<label class="form-label">Νοσοκομείο</label>
+<input id="procHospital" type="text" class="form-control" placeholder="π.χ. Γ.Ν. Ευαγγελισμός">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Κλινική / Τμήμα</label>
+<input id="procDepartment" type="text" class="form-control" placeholder="π.χ. Α' Χειρουργική Κλινική">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Ρόλος</label>
+<select id="procRole" class="form-select">
+<option value="" disabled selected>Επιλέξτε ρόλο</option>
+<option>Χειρουργός</option>
+<option>Α' Βοηθός</option>
+<option>Β' Βοηθός</option>
+<option>Εκπαιδευτής</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Τύπος</label>
+<select id="procType" class="form-select">
+<option value="" disabled selected>Επιλέξτε τύπο</option>
+<option>Ανοικτό</option>
+<option>Λαπαροσκοπικό</option>
+<option>Ενδοσκοπικό</option>
+<option>Ρομποτικό</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Πράξη</label>
+<input id="procName" type="text" class="form-control" placeholder="π.χ. Σκωληκοειδεκτομή">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Αριθμός</label>
+<input id="procCount" type="number" min="1" class="form-control" placeholder="π.χ. 10">
+</div>
+
+<div class="d-grid gap-2">
+<button id="saveProcedureBtn" class="btn btn-primary btn-lg">Ενημέρωση Πίνακα</button>
+<button id="exportProcedurePdfBtn" class="btn btn-outline-danger">
+   📄 Export PDF Λογάριθμου
+</button>
+</div>
+
+</div>
+</div>
+
+<!-- LIST -->
+<div class="col-lg-7">
+<div class="card shadow-sm p-4">
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+<h3 class="section-title mb-0">Λογάριθμος Χειρουργείων</h3>
+<input id="procSearchInput" class="form-control w-auto" placeholder="Αναζήτηση...">
+</div>
+
+<!-- Φίλτρο Ρόλου -->
+<div class="mb-3">
+<select id="procRoleFilter" class="form-select form-select-sm w-auto">
+<option value="">Όλοι οι ρόλοι</option>
+<option>Χειρουργός</option>
+<option>Α' Βοηθός</option>
+<option>Β' Βοηθός</option>
+<option>Εκπαιδευτής</option>
+</select>
+</div>
+
+<div id="proceduresList"></div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ===================================================== -->
+<!-- ΙΑΤΡΙΚΕΣ ΠΡΑΞΕΙΣ -->
+<!-- ===================================================== -->
+<div class="tab-pane fade" id="medical_proc">
+<div class="row">
+
+<div class="col-lg-5 mb-4">
+<div class="card shadow-sm p-4" id="medprocForm">
+
+<h3 class="section-title mb-4">Καταχώρηση Ιατρικής Πράξης</h3>
+
+<div class="mb-3">
+<label class="form-label">Νοσοκομείο</label>
+<input id="mpHospital" type="text" class="form-control" placeholder="π.χ. Γ.Ν. Ευαγγελισμός">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Κλινική / Τμήμα</label>
+<input id="mpDepartment" type="text" class="form-control" placeholder="π.χ. Γαστρεντερολογικό">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Ρόλος</label>
+<select id="mpRole" class="form-select">
+<option value="" disabled selected>Επιλέξτε ρόλο</option>
+<option>Εκτελών</option>
+<option>Βοηθός</option>
+<option>Εκπαιδευτής</option>
+<option>Παρατηρητής</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Κατηγορία</label>
+<select id="mpCategory" class="form-select">
+<option value="" disabled selected>Επιλέξτε κατηγορία</option>
+<option>Ενδοσκοπική</option>
+<option>Απεικονιστική</option>
+<option>Επεμβατική</option>
+<option>Διαγνωστική</option>
+<option>Θεραπευτική</option>
+<option>Άλλο</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Πράξη</label>
+<input id="mpName" type="text" class="form-control" placeholder="π.χ. Γαστροσκόπηση">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Αριθμός</label>
+<input id="mpCount" type="number" min="1" class="form-control" placeholder="π.χ. 50">
+</div>
+
+<div class="d-grid gap-2">
+<button id="saveMedprocBtn" class="btn btn-primary btn-lg">Ενημέρωση Πίνακα</button>
+<button id="exportMedprocPdfBtn" class="btn btn-outline-danger">
+   📄 Export PDF Λογάριθμου
+</button>
+</div>
+
+</div>
+</div>
+
+<!-- LIST -->
+<div class="col-lg-7">
+<div class="card shadow-sm p-4">
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+<h3 class="section-title mb-0">Λογάριθμος Ιατρικών Πράξεων</h3>
+<input id="mpSearchInput" class="form-control w-auto" placeholder="Αναζήτηση...">
+</div>
+
+<div class="mb-3">
+<select id="mpRoleFilter" class="form-select form-select-sm w-auto">
+<option value="">Όλοι οι ρόλοι</option>
+<option>Εκτελών</option>
+<option>Βοηθός</option>
+<option>Εκπαιδευτής</option>
+<option>Παρατηρητής</option>
+</select>
+</div>
+
+<div id="medprocList"></div>
+
+</div>
+</div>
+
+</div>
+</div>
+<div class="tab-pane fade" id="research">
+
+<div class="row">
+
+<!-- ===================================================== -->
+<!-- FORM -->
+<!-- ===================================================== -->
+
+<div class="col-lg-5 mb-4">
+
+<div class="card shadow-sm p-4" id="researchForm" style="display:none;">
+
+<h3 class="section-title mb-4">Νέο Ερευνητικό Πρόγραμμα</h3>
+
+<!-- Τίτλος -->
+<div class="mb-3">
+<label class="form-label">Τίτλος Ερευνητικού Προγράμματος</label>
+<input id="resTitle" type="text" class="form-control" placeholder="π.χ. Μελέτη επίδρασης...">
+</div>
+
+<!-- Επιστημονικό αντικείμενο -->
+<div class="mb-3">
+<label class="form-label">Επιστημονικό Αντικείμενο</label>
+<input id="resSubject" type="text" class="form-control" placeholder="π.χ. Καρδιολογία, Ογκολογία...">
+</div>
+
+<!-- Φορέας χρηματοδότησης -->
+<div class="mb-3">
+<label class="form-label">Φορέας Χρηματοδότησης</label>
+<input id="resFunding" type="text" class="form-control" placeholder="π.χ. ΕΣΠΑ, Horizon Europe, Ίδια Χρηματοδότηση">
+</div>
+
+<!-- Ίδρυμα -->
+<div class="mb-3">
+<label class="form-label">Ίδρυμα / Νοσοκομείο / Πανεπιστήμιο</label>
+<input id="resInstitution" type="text" class="form-control" placeholder="π.χ. ΕΚΠΑ, Ευαγγελισμός">
+</div>
+
+<!-- Χώρα -->
+<div class="mb-3">
+<label class="form-label">Χώρα</label>
+<select id="resCountry" class="form-select">
+<option value="" disabled selected>Επιλέξτε χώρα</option>
+<option>Ελλάδα</option>
+<option>Κύπρος</option>
+<option>Αυστρία</option>
+<option>Βέλγιο</option>
+<option>Γαλλία</option>
+<option>Γερμανία</option>
+<option>Ισπανία</option>
+<option>Ιταλία</option>
+<option>Ολλανδία</option>
+<option>Πορτογαλία</option>
+<option>Σουηδία</option>
+<option>Ηνωμένο Βασίλειο</option>
+<option>ΗΠΑ</option>
+<option>Πολυκεντρική / Διεθνής</option>
+<option>Άλλη</option>
+</select>
+</div>
+
+<hr>
+
+<!-- Διάρκεια -->
+<h5 class="mb-3">Διάρκεια</h5>
+
+<div class="row mb-2">
+<div class="col">
+<label class="form-label">Από</label>
+<input id="resDateFrom" type="date" class="form-control">
+</div>
+<div class="col">
+<label class="form-label">Έως</label>
+<input id="resDateTo" type="date" class="form-control" id="resDateTo">
+</div>
+</div>
+
+<div class="mb-3 form-check">
+<input type="checkbox" class="form-check-input" id="resOngoing"
+   onchange="document.getElementById('resDateTo').disabled = this.checked; if(this.checked) document.getElementById('resDateTo').value='';">
+<label class="form-check-label" for="resOngoing">Συνεχίζεται</label>
+</div>
+
+<hr>
+
+<!-- Ρόλος -->
+<div class="mb-3">
+<label class="form-label">Ρόλος</label>
+<select id="resRole" class="form-select">
+<option value="" disabled selected>Επιλέξτε ρόλο</option>
+<option>Επιστημονικός Υπεύθυνος</option>
+<option>Συντονιστής</option>
+<option>Κύριος Ερευνητής</option>
+<option>Συνεργάτης</option>
+<option>Στατιστικός</option>
+<option>Data Manager</option>
+<option>Άλλο</option>
+</select>
+</div>
+
+<hr>
+
+<!-- Άλλα στοιχεία -->
+<h5 class="mb-3">Άλλα Στοιχεία</h5>
+
+<div class="mb-3">
+<label class="form-label">Αριθμός Πρωτοκόλλου</label>
+<input id="resProtocol" type="text" class="form-control" placeholder="π.χ. 1234/2024">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Κωδικός Μελέτης</label>
+<input id="resStudyCode" type="text" class="form-control" placeholder="π.χ. STUDY-2024-001">
+</div>
+
+<div class="mb-3">
+<label class="form-label">ClinicalTrials.gov ID <span class="text-muted">(προαιρετικό)</span></label>
+<input id="resClinicalTrialsId" type="text" class="form-control" placeholder="π.χ. NCT12345678">
+</div>
+
+<hr>
+
+<!-- Περιγραφή -->
+<div class="mb-3">
+<label class="form-label">Περιγραφή</label>
+<textarea id="resDescription" class="form-control" rows="4"
+   placeholder="Σύντομη περιγραφή του ερευνητικού προγράμματος..."></textarea>
+</div>
+
+<!-- Συνημμένα (έως 3) -->
+<div class="mb-3">
+<label class="form-label">Συνημμένα Αρχεία <span class="text-muted">(έως 3 αρχεία)</span></label>
+<input id="resAttachment1" type="file" class="form-control mb-2" accept=".pdf,.jpg,.jpeg,.png">
+<input id="resAttachment2" type="file" class="form-control mb-2" accept=".pdf,.jpg,.jpeg,.png">
+<input id="resAttachment3" type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+</div>
+
+<div class="d-grid">
+<button id="saveResearchBtn" class="btn btn-primary btn-lg">Αποθήκευση</button>
+</div>
+
+</div>
+</div>
+
+<!-- ===================================================== -->
+<!-- LIST -->
+<!-- ===================================================== -->
+
+<div class="col-lg-7">
+<div class="card shadow-sm p-4">
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+<h3 class="section-title mb-0">Ερευνητικό Έργο</h3>
+<input id="resSearchInput" class="form-control w-auto" placeholder="Αναζήτηση...">
+</div>
+
+<div id="researchList"></div>
+
+</div>
+</div>
+
+</div>
+</div>
+<div class="tab-pane fade" id="awards">
+
+<div class="row">
+
+<!-- ===================================================== -->
+<!-- FORM -->
+<!-- ===================================================== -->
+
+<div class="col-lg-5 mb-4">
+
+<div class="card shadow-sm p-4" id="awardsForm">
+
+<h3 class="section-title mb-4">Νέο Βραβείο</h3>
+
+<!-- Τίτλος -->
+<div class="mb-3">
+<label class="form-label">Τίτλος Βραβείου</label>
+<input id="awardTitle" type="text" class="form-control" placeholder="π.χ. Βραβείο Καλύτερης Ανακοίνωσης">
+</div>
+
+<!-- Κατηγορία -->
+<div class="mb-3">
+<label class="form-label">Κατηγορία</label>
+<select id="awardCategory" class="form-select">
+<option value="" disabled selected>Επιλέξτε κατηγορία</option>
+<option>Επιστημονικό</option>
+<option>Ερευνητικό</option>
+<option>Εκπαιδευτικό</option>
+<option>Καλύτερη εργασία</option>
+<option>Poster</option>
+<option>Διάλεξη</option>
+<option>Υποτροφία</option>
+<option>Τιμητική διάκριση</option>
+<option>Άλλο</option>
+</select>
+</div>
+
+<!-- Φορέας / Συνέδριο -->
+<div class="mb-3">
+<label class="form-label">Φορέας / Συνέδριο / Εταιρεία / Σύλλογος</label>
+<input id="awardOrganizer" type="text" class="form-control" placeholder="π.χ. Ελληνική Καρδιολογική Εταιρεία">
+</div>
+
+<!-- Ημερομηνία -->
+<div class="mb-3">
+<label class="form-label">Ημερομηνία</label>
+<input id="awardDate" type="date" class="form-control">
+</div>
+
+<!-- Θέση -->
+<div class="mb-3">
+<label class="form-label">Θέση</label>
+<select id="awardPosition" class="form-select">
+<option value="" disabled selected>Επιλέξτε θέση</option>
+<option>1ο</option>
+<option>2ο</option>
+<option>3ο</option>
+<option>Τιμητικό</option>
+<option>Άλλο</option>
+</select>
+</div>
+
+<!-- Περιγραφή -->
+<div class="mb-3">
+<label class="form-label">Περιγραφή</label>
+<textarea id="awardDescription" class="form-control" rows="3"
+   placeholder="Σύντομη περιγραφή βραβείου..."></textarea>
+</div>
+
+<!-- Βεβαίωση -->
+<div class="mb-3">
+<label class="form-label">Βεβαίωση</label>
+<input id="awardAttachment" type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+</div>
+
+<div class="d-grid">
+<button id="saveAwardBtn" class="btn btn-primary btn-lg">Αποθήκευση</button>
+</div>
+
+</div>
+</div>
+
+<!-- ===================================================== -->
+<!-- LIST -->
+<!-- ===================================================== -->
+
+<div class="col-lg-7">
+<div class="card shadow-sm p-4">
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+<h3 class="section-title mb-0">Βραβεία & Διακρίσεις</h3>
+<input id="awardSearchInput" class="form-control w-auto" placeholder="Αναζήτηση...">
+</div>
+
+<div id="awardsList"></div>
+
+</div>
+</div>
+
+</div>
+</div>
+<div class="tab-pane fade" id="educat">
+<div class="row">
+
+<!-- ===================================================== -->
+<!-- FORM -->
+<!-- ===================================================== -->
+
+<div class="col-lg-5 mb-4">
+<div class="card shadow-sm p-4" id="eduForm">
+
+<h3 class="section-title mb-4">Νέα Εκπαιδευτική Δραστηριότητα</h3>
+
+<div class="mb-3">
+<label class="form-label">Ρόλος</label>
+<select id="eduRole" class="form-select" onchange="toggleEduAttachment(this)">
+<option value="" disabled selected>Επιλέξτε ρόλο</option>
+<option>Εκπαιδευόμενος</option>
+<option>Ομιλητής</option>
+<option>Διδάσκων</option>
+<option>Εκπαιδευτής</option>
+<option>Διευθυντής Προγράμματος</option>
+<option>Επιστημονικός Υπεύθυνος</option>
+<option>Συντονιστής</option>
+<option>Άλλο</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Δραστηριότητα</label>
+<select id="eduActivity" class="form-select">
+<option value="" disabled selected>Επιλέξτε δραστηριότητα</option>
+<option>Webinar</option>
+<option>Διάλεξη</option>
+<option>Σεμινάριο</option>
+<option>Hands-on Course</option>
+<option>Workshop</option>
+<option>ΚΕΔΙΒΙΜ</option>
+<option>Προπτυχιακό μάθημα</option>
+<option>Μεταπτυχιακό μάθημα</option>
+<option>Κλινικό φροντιστήριο</option>
+<option>Morbidity &amp; Mortality Meeting</option>
+<option>Simulation Training</option>
+<option>ATLS / ALS / APLS Course</option>
+<option>E-learning</option>
+<option>Άλλο</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Τίτλος</label>
+<input id="eduTitle" type="text" class="form-control" placeholder="π.χ. Βασικές Αρχές Λαπαροσκοπικής Χειρουργικής">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Φορέας</label>
+<input id="eduOrganizer" type="text" class="form-control" placeholder="π.χ. ΕΚΠΑ, Ελληνική Χειρουργική Εταιρεία">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Τόπος</label>
+<input id="eduLocation" type="text" class="form-control" placeholder="π.χ. Αθήνα / Online">
+</div>
+
+<div class="row mb-3">
+<div class="col">
+<label class="form-label">Από</label>
+<input id="eduDateFrom" type="date" class="form-control">
+</div>
+<div class="col">
+<label class="form-label">Έως</label>
+<input id="eduDateTo" type="date" class="form-control">
+</div>
+</div>
+
+<div class="row mb-3">
+<div class="col">
+<label class="form-label">Ώρες Εκπαίδευσης</label>
+<input id="eduHours" type="number" min="0" step="0.5" class="form-control" placeholder="π.χ. 8">
+</div>
+<div class="col">
+<label class="form-label">Credits <span class="text-muted">(CME/CPD)</span></label>
+<input id="eduCredits" type="number" min="0" step="0.5" class="form-control" placeholder="π.χ. 5">
+</div>
+</div>
+
+<!-- Πιστοποιητικό — εμφανίζεται μόνο για Εκπαιδευόμενο -->
+<div class="mb-3" id="eduAttachmentSection" style="display:none;">
+<label class="form-label">Πιστοποιητικό</label>
+<input id="eduAttachment" type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Παρατηρήσεις</label>
+<textarea id="eduNotes" class="form-control" rows="3"
+   placeholder="Προαιρετικές παρατηρήσεις..."></textarea>
+</div>
+
+<div class="d-grid">
+<button id="saveEduBtn" class="btn btn-primary btn-lg">Αποθήκευση</button>
+</div>
+
+</div>
+</div>
+
+<!-- ===================================================== -->
+<!-- LIST -->
+<!-- ===================================================== -->
+
+<div class="col-lg-7">
+<div class="card shadow-sm p-4">
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+<h3 class="section-title mb-0">Εκπαιδευτικό Έργο</h3>
+<input id="eduSearchInput" class="form-control w-auto" placeholder="Αναζήτηση...">
+</div>
+
+<!-- Φίλτρο Ρόλου -->
+<div class="mb-3">
+<select id="eduRoleFilter" class="form-select form-select-sm w-auto">
+<option value="">Όλοι οι ρόλοι</option>
+<option>Εκπαιδευόμενος</option>
+<option>Ομιλητής</option>
+<option>Διδάσκων</option>
+<option>Εκπαιδευτής</option>
+<option>Διευθυντής Προγράμματος</option>
+<option>Επιστημονικός Υπεύθυνος</option>
+<option>Συντονιστής</option>
+<option>Άλλο</option>
+</select>
+</div>
+
+<div id="eduList"></div>
+
+</div>
+</div>
+
+</div>
+</div>
+<div class="tab-pane fade" id="Prostgrad_training">
+
+<div class="row">
+
+<!-- ===================================================== -->
+<!-- FORM -->
+<!-- ===================================================== -->
+
+<div class="col-lg-5 mb-4">
+
+<div class="card shadow-sm p-4" id="fellowshipForm" style="display:none;">
+
+<h3 class="section-title mb-4">Νέα Μετεκπαίδευση</h3>
+
+<!-- Αντικείμενο -->
+<div class="mb-3">
+<label class="form-label">Αντικείμενο</label>
+<input id="felSubject" type="text" class="form-control" placeholder="π.χ. Επεμβατική Καρδιολογία">
+</div>
+
+<!-- Νοσοκομείο / Πανεπιστήμιο -->
+<div class="mb-3">
+<label class="form-label">Νοσοκομείο / Πανεπιστήμιο</label>
+<input id="felInstitution" type="text" class="form-control" placeholder="π.χ. Mayo Clinic, Johns Hopkins">
+</div>
+
+<!-- Τμήμα -->
+<div class="mb-3">
+<label class="form-label">Τμήμα</label>
+<input id="felDepartment" type="text" class="form-control" placeholder="π.χ. Τμήμα Καρδιολογίας">
+</div>
+
+<!-- Πόλη / Χώρα -->
+<div class="row mb-3">
+<div class="col">
+<label class="form-label">Πόλη</label>
+<input id="felCity" type="text" class="form-control" placeholder="π.χ. Rochester">
+</div>
+<div class="col">
+<label class="form-label">Χώρα</label>
+<select id="felCountry" class="form-select">
+<option value="" disabled selected>Επιλέξτε</option>
+<option>Ελλάδα</option>
+<option>Κύπρος</option>
+<option>Αυστρία</option>
+<option>Βέλγιο</option>
+<option>Γαλλία</option>
+<option>Γερμανία</option>
+<option>Ισπανία</option>
+<option>Ιταλία</option>
+<option>Ολλανδία</option>
+<option>Πορτογαλία</option>
+<option>Σουηδία</option>
+<option>Ελβετία</option>
+<option>Ηνωμένο Βασίλειο</option>
+<option>ΗΠΑ</option>
+<option>Καναδάς</option>
+<option>Αυστραλία</option>
+<option>Άλλη</option>
+</select>
+</div>
+</div>
+
+<!-- Ημερομηνίες -->
+<div class="row mb-3">
+<div class="col">
+<label class="form-label">Από</label>
+<input id="felDateFrom" type="date" class="form-control">
+</div>
+<div class="col">
+<label class="form-label">Έως</label>
+<input id="felDateTo" type="date" class="form-control">
+</div>
+</div>
+
+<!-- Είδος -->
+<div class="mb-3">
+<label class="form-label">Είδος</label>
+<select id="felType" class="form-select">
+<option value="" disabled selected>Επιλέξτε είδος</option>
+<option>Clinical Fellowship</option>
+<option>Research Fellowship</option>
+<option>Observer</option>
+<option>Visiting Physician</option>
+<option>Άλλο</option>
+</select>
+</div>
+
+<!-- Υπεύθυνος -->
+<div class="mb-3">
+<label class="form-label">Υπεύθυνος</label>
+<input id="felSupervisor" type="text" class="form-control" placeholder="π.χ. Prof. John Smith">
+</div>
+
+<!-- Περιγραφή -->
+<div class="mb-3">
+<label class="form-label">Περιγραφή</label>
+<textarea id="felDescription" class="form-control" rows="3"
+   placeholder="Σύντομη περιγραφή μετεκπαίδευσης..."></textarea>
+</div>
+
+<!-- Βεβαίωση -->
+<div class="mb-3">
+<label class="form-label">Βεβαίωση</label>
+<input id="felAttachment" type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+</div>
+
+<div class="d-grid">
+<button id="saveFellowshipBtn" class="btn btn-primary btn-lg">Αποθήκευση</button>
+</div>
+
+</div>
+</div>
+
+<!-- ===================================================== -->
+<!-- LIST -->
+<!-- ===================================================== -->
+
+<div class="col-lg-7">
+<div class="card shadow-sm p-4">
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+<h3 class="section-title mb-0">Μετεκπαίδευση</h3>
+<input id="felSearchInput" class="form-control w-auto" placeholder="Αναζήτηση...">
+</div>
+
+<div id="fellowshipsList"></div>
+
+</div>
+</div>
+
+</div>
+</div>
+<div class="tab-pane fade" id="seminars">
+
+<div class="row">
+
+<!-- ===================================================== -->
+<!-- FORM -->
+<!-- ===================================================== -->
+
+<div class="col-lg-5 mb-4">
+
+<div class="card shadow-sm p-4" id="seminarForm" style="display:none;">
+
+<h3 class="section-title mb-4">Νέο Σεμινάριο</h3>
+
+<!-- Τίτλος -->
+<div class="mb-3">
+<label class="form-label">Τίτλος</label>
+<input id="semTitle" type="text" class="form-control" placeholder="π.χ. Βασικές Αρχές Στατιστικής Ανάλυσης">
+</div>
+
+<!-- Φορέας -->
+<div class="mb-3">
+<label class="form-label">Φορέας</label>
+<input id="semOrganizer" type="text" class="form-control" placeholder="π.χ. Ελληνική Καρδιολογική Εταιρεία">
+</div>
+
+<!-- Είδος -->
+<div class="mb-3">
+<label class="form-label">Είδος</label>
+<select id="semType" class="form-select">
+<option value="" disabled selected>Επιλέξτε είδος</option>
+<option>Δια ζώσης</option>
+<option>Online</option>
+<option>Hybrid</option>
+</select>
+</div>
+
+<!-- Ημερομηνίες -->
+<div class="row mb-3">
+<div class="col">
+<label class="form-label">Από</label>
+<input id="semDateFrom" type="date" class="form-control">
+</div>
+<div class="col">
+<label class="form-label">Έως</label>
+<input id="semDateTo" type="date" class="form-control">
+</div>
+</div>
+
+<!-- Credits -->
+<div class="mb-3">
+<label class="form-label">Credits <span class="text-muted">(CME/CPD)</span></label>
+<input id="semCredits" type="number" min="0" step="0.5" class="form-control" placeholder="π.χ. 5">
+</div>
+
+<hr>
+
+<!-- Ρόλος συμμετοχής -->
+<h5 class="mb-3">Ρόλος Συμμετοχής</h5>
+
+<div class="mb-3">
+<div class="form-check mb-2">
+<input class="form-check-input" type="checkbox" id="semAttendee">
+<label class="form-check-label" for="semAttendee">Παρακολούθηση</label>
+</div>
+<div class="form-check mb-2">
+<input class="form-check-input" type="checkbox" id="semTrainer">
+<label class="form-check-label" for="semTrainer">Εκπαιδευτής</label>
+</div>
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="semSpeaker">
+<label class="form-check-label" for="semSpeaker">Ομιλητής</label>
+</div>
+</div>
+
+<hr>
+
+<!-- Περιγραφή -->
+<div class="mb-3">
+<label class="form-label">Περιγραφή</label>
+<textarea id="semDescription" class="form-control" rows="3"
+   placeholder="Σύντομη περιγραφή σεμιναρίου..."></textarea>
+</div>
+
+<!-- Πιστοποιητικό -->
+<div class="mb-3">
+<label class="form-label">Πιστοποιητικό</label>
+<input id="semAttachment" type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+</div>
+
+<div class="d-grid">
+<button id="saveSeminarBtn" class="btn btn-primary btn-lg">Αποθήκευση</button>
+</div>
+
+</div>
+</div>
+
+<!-- ===================================================== -->
+<!-- LIST -->
+<!-- ===================================================== -->
+
+<div class="col-lg-7">
+<div class="card shadow-sm p-4">
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+<h3 class="section-title mb-0">Σεμινάρια</h3>
+<input id="semSearchInput" class="form-control w-auto" placeholder="Αναζήτηση...">
+</div>
+
+<div id="seminarsList"></div>
+
+</div>
+</div>
+
+</div>
+</div>
+<!-- ===================================================== -->
+<!-- ΒΙΒΛΙΑ -->
+<!-- ===================================================== -->
+<div class="tab-pane fade" id="books">
+<div class="row">
+
+<div class="col-lg-5 mb-4">
+<div class="card shadow-sm p-4" id="bookForm">
+
+<h3 class="section-title mb-4">Νέο Βιβλίο</h3>
+
+<div class="mb-3">
+<label class="form-label">Τίτλος</label>
+<input id="bookTitle" type="text" class="form-control" placeholder="π.χ. Κλινική Καρδιολογία">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Εκδότης</label>
+<input id="bookPublisher" type="text" class="form-control" placeholder="π.χ. Παρισιάνου, Springer">
+</div>
+
+<div class="mb-3">
+<label class="form-label">ISBN</label>
+<input id="bookISBN" type="text" class="form-control" placeholder="π.χ. 978-3-16-148410-0">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Ρόλος</label>
+<select id="bookRole" class="form-select">
+<option value="" disabled selected>Επιλέξτε ρόλο</option>
+<option>Συγγραφέας</option>
+<option>Συν-συγγραφέας</option>
+<option>Επιμελητής</option>
+<option>Μεταφραστής</option>
+<option>Editor</option>
+<option>Reviewer</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Κεφάλαια</label>
+<textarea id="bookChapters" class="form-control" rows="3"
+   placeholder="π.χ. Κεφ. 3: Αρρυθμίες, Κεφ. 7: Καρδιακή Ανεπάρκεια..."></textarea>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Σύνδεσμος <span class="text-muted">(προαιρετικό)</span></label>
+<input id="bookUrl" type="url" class="form-control" placeholder="https://...">
+</div>
+
+<div class="d-grid">
+<button id="saveBookBtn" class="btn btn-primary btn-lg">Αποθήκευση</button>
+</div>
+
+</div>
+</div>
+
+<div class="col-lg-7">
+<div class="card shadow-sm p-4">
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+<h3 class="section-title mb-0">Βιβλία</h3>
+<input id="bookSearchInput" class="form-control w-auto" placeholder="Αναζήτηση...">
+</div>
+<div id="booksList"></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ===================================================== -->
+<!-- ΠΕΡΙΟΔΙΚΑ -->
+<!-- ===================================================== -->
+<div class="tab-pane fade" id="journals">
+<div class="row">
+
+<div class="col-lg-5 mb-4">
+<div class="card shadow-sm p-4" id="journalForm">
+
+<h3 class="section-title mb-4">Νέο Περιοδικό</h3>
+
+<div class="mb-3">
+<label class="form-label">Τίτλος</label>
+<input id="journalTitle" type="text" class="form-control" placeholder="π.χ. European Heart Journal">
+</div>
+
+<div class="mb-3">
+<label class="form-label">ISSN</label>
+<input id="journalISSN" type="text" class="form-control" placeholder="π.χ. 0195-668X">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Εκδότης</label>
+<input id="journalPublisher" type="text" class="form-control" placeholder="π.χ. Oxford University Press">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Ρόλος</label>
+<select id="journalRole" class="form-select">
+<option value="" disabled selected>Επιλέξτε ρόλο</option>
+<option>Editor-in-Chief</option>
+<option>Associate Editor</option>
+<option>Section Editor</option>
+<option>Reviewer</option>
+<option>Editorial Board</option>
+<option>Guest Editor</option>
+</select>
+</div>
+
+<div class="row mb-2">
+<div class="col">
+<label class="form-label">Από</label>
+<input id="journalDateFrom" type="date" class="form-control">
+</div>
+<div class="col">
+<label class="form-label">Έως</label>
+<input id="journalDateTo" type="date" class="form-control">
+</div>
+</div>
+
+<div class="mb-3 form-check">
+<input type="checkbox" class="form-check-input" id="journalActive"
+   onchange="document.getElementById('journalDateTo').disabled = this.checked; if(this.checked) document.getElementById('journalDateTo').value='';">
+<label class="form-check-label" for="journalActive">Ενεργό</label>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Website <span class="text-muted">(προαιρετικό)</span></label>
+<input id="journalWebsite" type="url" class="form-control" placeholder="https://...">
+</div>
+
+<div class="d-grid">
+<button id="saveJournalBtn" class="btn btn-primary btn-lg">Αποθήκευση</button>
+</div>
+
+</div>
+</div>
+
+<div class="col-lg-7">
+<div class="card shadow-sm p-4">
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+<h3 class="section-title mb-0">Περιοδικά</h3>
+<input id="journalSearchInput" class="form-control w-auto" placeholder="Αναζήτηση...">
+</div>
+<div id="journalsList"></div>
+</div>
+</div>
+
+</div>
+</div>
+<!-- ===================================================== -->
+<!-- ΞΕΝΕΣ ΓΛΩΣΣΕΣ -->
+<!-- ===================================================== -->
+<div class="tab-pane fade" id="langue_hob">
+<div class="row">
+
+<div class="col-lg-5 mb-4">
+<div class="card shadow-sm p-4" id="languageForm">
+
+<h3 class="section-title mb-4">Νέα Ξένη Γλώσσα</h3>
+
+<div class="mb-3">
+<label class="form-label">Γλώσσα</label>
+<input id="langName" type="text" class="form-control" placeholder="π.χ. Αγγλικά, Γαλλικά">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Επίπεδο</label>
+<select id="langLevel" class="form-select">
+<option value="" disabled selected>Επιλέξτε επίπεδο</option>
+<option>A1</option>
+<option>A2</option>
+<option>B1</option>
+<option>B2</option>
+<option>C1</option>
+<option>C2</option>
+<option>Native</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Πιστοποιητικό</label>
+<input id="langAttachment" type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+</div>
+
+<div class="d-grid">
+<button id="saveLanguageBtn" class="btn btn-primary btn-lg">Αποθήκευση</button>
+</div>
+
+</div>
+</div>
+
+<div class="col-lg-7">
+<div class="card shadow-sm p-4">
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+<h3 class="section-title mb-0">Ξένες Γλώσσες</h3>
+<input id="langSearchInput" class="form-control w-auto" placeholder="Αναζήτηση...">
+</div>
+<div id="languagesList"></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ===================================================== -->
+<!-- ΧΟΜΠΙ -->
+<!-- ===================================================== -->
+<div class="tab-pane fade" id="hobbies">
+<div class="row">
+
+<div class="col-lg-5 mb-4">
+<div class="card shadow-sm p-4" id="hobbyForm">
+
+<h3 class="section-title mb-4">Νέο Χόμπι</h3>
+
+<div class="mb-3">
+<label class="form-label">Κατηγορία</label>
+<select id="hobbyCategory" class="form-select">
+<option value="" disabled selected>Επιλέξτε κατηγορία</option>
+<option>Μουσική</option>
+<option>Χορός</option>
+<option>Τέχνες</option>
+<option>Φωτογραφία</option>
+<option>Ζωγραφική</option>
+<option>Θέατρο</option>
+<option>Κινηματογράφος</option>
+<option>Αθλητισμός</option>
+<option>Ταξίδια</option>
+<option>Προγραμματισμός</option>
+<option>Εθελοντισμός</option>
+<option>Άλλο</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Περιγραφή</label>
+<textarea id="hobbyDescription" class="form-control" rows="4"
+   placeholder="Περιγράψτε το χόμπι σας..."></textarea>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Πιστοποιητικό</label>
+<input id="HobbiesAttachment" type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+</div>
+
+<div class="d-grid">
+<button id="saveHobbyBtn" class="btn btn-primary btn-lg">Αποθήκευση</button>
+</div>
+
+</div>
+</div>
+
+<div class="col-lg-7">
+<div class="card shadow-sm p-4">
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+<h3 class="section-title mb-0">Χόμπι & Ενδιαφέροντα</h3>
+<input id="hobbySearchInput" class="form-control w-auto" placeholder="Αναζήτηση...">
+</div>
+<div id="hobbiesList"></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ===================================================== -->
+<!-- ΣΥΛΛΟΓΟΙ - ΕΤΑΙΡΕΙΕΣ -->
+<!-- ===================================================== -->
+<div class="tab-pane fade" id="associations">
+<div class="row">
+
+<div class="col-lg-5 mb-4">
+<div class="card shadow-sm p-4" id="associationForm">
+
+<h3 class="section-title mb-4">Νέος Σύλλογος / Εταιρεία</h3>
+
+<div class="mb-3">
+<label class="form-label">Όνομα Συλλόγου / Εταιρείας</label>
+<input id="assocName" type="text" class="form-control" placeholder="π.χ. Ελληνική Καρδιολογική Εταιρεία">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Κατηγορία</label>
+<select id="assocCategory" class="form-select">
+<option value="" disabled selected>Επιλέξτε κατηγορία</option>
+<option>Ιατρικός Σύλλογος</option>
+<option>Επιστημονική Εταιρεία</option>
+<option>Ευρωπαϊκή Εταιρεία</option>
+<option>Διεθνής Εταιρεία</option>
+<option>Άλλο</option>
+</select>
+</div>
+
+<div class="row mb-3">
+<div class="col">
+<label class="form-label">Από</label>
+<input id="assocDateFrom" type="date" class="form-control">
+</div>
+<div class="col">
+<label class="form-label">Έως</label>
+<input id="assocDateTo" type="date" class="form-control">
+</div>
+</div>
+
+<div class="mb-3 form-check">
+<input type="checkbox" class="form-check-input" id="assocCurrent"
+   onchange="document.getElementById('assocDateTo').disabled = this.checked; if(this.checked) document.getElementById('assocDateTo').value='';">
+<label class="form-check-label" for="assocCurrent">Τρέχον Μέλος</label>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Ρόλος</label>
+<select id="assocRole" class="form-select">
+<option value="" disabled selected>Επιλέξτε ρόλο</option>
+<option>Απλό Μέλος</option>
+<option>Πρόεδρος</option>
+<option>Αντιπρόεδρος</option>
+<option>Γραμματέας</option>
+<option>Ταμίας</option>
+<option>Μέλος ΔΣ</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Website</label>
+<input id="assocWebsite" type="url" class="form-control" placeholder="https://www.example.com">
+</div>
+
+<div class="d-grid">
+<button id="saveAssociationBtn" class="btn btn-primary btn-lg">Αποθήκευση</button>
+</div>
+
+</div>
+</div>
+
+<div class="col-lg-7">
+<div class="card shadow-sm p-4">
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+<h3 class="section-title mb-0">Σύλλογοι & Εταιρείες</h3>
+<input id="assocSearchInput" class="form-control w-auto" placeholder="Αναζήτηση...">
+</div>
+<div id="associationsList"></div>
+</div>
+</div>
+
+</div>
+</div>
+<div class="tab-pane fade" id="administration">
+<div class="row">
+
+<!-- ===================================================== -->
+<!-- FORM -->
+<!-- ===================================================== -->
+
+<div class="col-lg-5 mb-4">
+<div class="card shadow-sm p-4" id="adminForm">
+
+<h3 class="section-title mb-4">Νέα Διοικητική Θέση</h3>
+
+<div class="mb-3">
+<label class="form-label">Ρόλος</label>
+<select id="adminRole" class="form-select">
+<option value="" disabled selected>Επιλέξτε ρόλο</option>
+<option>Προϊστάμενος Τμήματος</option>
+<option>Διευθυντής Ιατρικής Υπηρεσίας</option>
+<option>Διευθυντής Τομέα</option>
+<option>Πρόεδρος Επιστημονικού Συμβουλίου</option>
+<option>Μέλος Επιστημονικού Συμβουλίου</option>
+<option>Πρόεδρος Επιτρ. Νοσοκομειακών Λοιμώξεων</option>
+<option>Μέλος Επιτρ. Νοσοκομειακών Λοιμώξεων</option>
+<option>Εκπρόσωπος Γιατρών στο ΔΣ Νοσοκομείου</option>
+<option>Πρόεδρος Σχολής</option>
+<option>Πρύτανης</option>
+<option>Αντιπρύτανης</option>
+<option>Κοσμήτορας</option>
+<option>Πρόεδρος / Αντιπρόεδρος / Μέλος ΔΣ Ιατρικου συλλόγου</option>
+<option>Πρόεδρος Οργανισμού</option>
+<option>Αντιπρόεδρος Οργανισμού</option>
+<option>Μέλος ΔΣ Οργανισμού</option>
+<option>Γενικός Γραμματέας Υπουργείου</option>
+<option>Βουλευτής / Ευρωβουλευτής</option>
+<option>Δήμαρχος / Αντιδήμαρχος / Περιφερειάρχης</option>
+<option>Μέλος της Κυβέρνησης</option>
+<option>Θέση στην Τοπική αυτοδιοίκηση / Περιφέρεια</option>
+<option>Θέση σε ΕΕ</option>
+<option>Πρόεδρος / Μέλος Συνδικαλιστικού</option>
+<option>Πρόεδρος / Μέλος Επιτροπής Εξετάσεων</option>
+<option>Πρόεδρος / Μέλος Επιτροπής</option>
+<option>Άλλο</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Ίδρυμα / Νοσοκομείο / Πανεπιστήμιο / Οργανισμός / Κυβέρνηση</label>
+<input id="adminInstitution" type="text" class="form-control" placeholder="π.χ. Γ.Ν. Ευαγγελισμός">
+</div>
+
+<div class="row mb-2">
+<div class="col">
+<label class="form-label">Από</label>
+<input id="adminDateFrom" type="date" class="form-control">
+</div>
+<div class="col">
+<label class="form-label">Έως</label>
+<input id="adminDateTo" type="date" class="form-control">
+</div>
+</div>
+
+<div class="mb-3 form-check">
+<input type="checkbox" class="form-check-input" id="adminCurrent"
+   onchange="document.getElementById('adminDateTo').disabled = this.checked; if(this.checked) document.getElementById('adminDateTo').value='';">
+<label class="form-check-label" for="adminCurrent">Τρέχουσα Θέση</label>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Πληροφορίες</label>
+<textarea id="adminInfo" class="form-control" rows="4"
+   placeholder="Επιπλέον πληροφορίες για τη θέση..."></textarea>
+</div>
+
+<div class="d-grid">
+<button id="saveAdminBtn" class="btn btn-primary btn-lg">Αποθήκευση</button>
+</div>
+
+</div>
+</div>
+
+<!-- ===================================================== -->
+<!-- LIST -->
+<!-- ===================================================== -->
+
+<div class="col-lg-7">
+<div class="card shadow-sm p-4">
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+<h3 class="section-title mb-0">Διοικητικές Θέσεις</h3>
+<input id="adminSearchInput" class="form-control w-auto" placeholder="Αναζήτηση...">
+</div>
+
+<div id="adminList"></div>
+
+</div>
+</div>
+
+</div>
+</div>
+<div class="tab-pane fade" id="cv">
+<div class="row">
+
+<div class="col-12 mb-3">
+<div class="card shadow-sm p-3">
+<div class="d-flex gap-2 flex-wrap">
+   <button id="previewCvGrBtn" class="btn btn-outline-primary">
+      👁 Προεπισκόπηση GR
+   </button>
+   <button id="previewCvEnBtn" class="btn btn-outline-success">
+      👁 Preview EN
+   </button>
+   <button id="downloadCvGrBtn" class="btn btn-danger" style="display:none;">
+      📄 Download PDF (GR)
+   </button>
+   <button id="downloadCvEnBtn" class="btn btn-danger" style="display:none;">
+      📄 Download PDF (EN)
+   </button>
+   <button id="closeCvBtn" class="btn btn-outline-secondary" style="display:none;">
+      ✕ Κλείσιμο
+   </button>
+</div>
+</div>
+</div>
+
+<!-- Preview area -->
+<div class="col-12">
+<div id="cvPreviewArea" style="display:none;">
+<div id="cvDocument" style="
+   background: white;
+   max-width: 900px;
+   margin: 0 auto;
+   padding: 48px 56px;
+   font-family: 'Georgia', serif;
+   font-size: 13px;
+   line-height: 1.6;
+   color: #1a1a1a;
+   box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+   border-radius: 4px;
+"></div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
